@@ -16,7 +16,7 @@ const insert: Mutator<any> = (
   // now increment any higher indices
   const pattern = new RegExp(`^${escapeRegexTokens(name)}\\[(\\d+)\\](.*)`)
   const newFields: { [key: string]: any } = {}
-  Object.keys(state.fields).forEach(key => {
+  Object.keys(state.fields).forEach((key) => {
     const tokens = pattern.exec(key)
     if (tokens) {
       const fieldIndex = Number(tokens[1])
@@ -26,8 +26,8 @@ const insert: Mutator<any> = (
         copyField(state.fields, key, newFields, incrementedKey)
         if (fieldIndex === index) {
           // Keep field at insertion index and reset to defaults
-          newFields[key] = state.fields[key]
           resetFieldState(key)
+          newFields[key] = state.fields[key]
         }
         return
       }
@@ -41,4 +41,4 @@ const insert: Mutator<any> = (
   state.fields = newFields
 }
 
-export default insert 
+export default insert
